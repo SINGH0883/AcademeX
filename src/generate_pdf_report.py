@@ -137,8 +137,8 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
             'DocTitle',
             parent=base_styles['Normal'],
             fontName='Helvetica-Bold',
-            fontSize=22,
-            leading=26,
+            fontSize=24,
+            leading=28,
             textColor=c_primary,
             spaceAfter=6
         ),
@@ -146,8 +146,8 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
             'DocSubtitle',
             parent=base_styles['Normal'],
             fontName='Helvetica',
-            fontSize=11,
-            leading=15,
+            fontSize=12,
+            leading=16,
             textColor=c_secondary,
             spaceAfter=14
         ),
@@ -155,16 +155,16 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
             'MetaBox',
             parent=base_styles['Normal'],
             fontName='Helvetica',
-            fontSize=8.5,
-            leading=12,
+            fontSize=10.0,
+            leading=14.0,
             textColor=c_dark
         ),
         'H1': ParagraphStyle(
             'H1',
             parent=base_styles['Normal'],
             fontName='Helvetica-Bold',
-            fontSize=13,
-            leading=17,
+            fontSize=15,
+            leading=19,
             textColor=c_primary,
             spaceBefore=14,
             spaceAfter=6,
@@ -174,8 +174,8 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
             'H2',
             parent=base_styles['Normal'],
             fontName='Helvetica-Bold',
-            fontSize=10.5,
-            leading=14,
+            fontSize=12.5,
+            leading=16,
             textColor=c_secondary,
             spaceBefore=10,
             spaceAfter=4,
@@ -185,8 +185,8 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
             'Body',
             parent=base_styles['Normal'],
             fontName='Helvetica',
-            fontSize=8.5,
-            leading=11.5,
+            fontSize=10.5,
+            leading=14.5,
             textColor=c_dark,
             spaceAfter=6
         ),
@@ -194,19 +194,19 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
             'Bullet',
             parent=base_styles['Normal'],
             fontName='Helvetica',
-            fontSize=8.5,
-            leading=11.5,
+            fontSize=10.5,
+            leading=14.5,
             textColor=c_dark,
             leftIndent=12,
             firstLineIndent=-8,
-            spaceAfter=3
+            spaceAfter=4
         ),
         'TableHead': ParagraphStyle(
             'TableHead',
             parent=base_styles['Normal'],
             fontName='Helvetica-Bold',
-            fontSize=7.5,
-            leading=9.5,
+            fontSize=9.0,
+            leading=11.5,
             textColor=colors.white,
             alignment=1
         ),
@@ -214,8 +214,8 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
             'TableCell',
             parent=base_styles['Normal'],
             fontName='Helvetica',
-            fontSize=7.5,
-            leading=9.5,
+            fontSize=9.0,
+            leading=11.5,
             textColor=c_dark,
             alignment=0
         ),
@@ -223,8 +223,8 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
             'TableCellNum',
             parent=base_styles['Normal'],
             fontName='Helvetica',
-            fontSize=7.5,
-            leading=9.5,
+            fontSize=9.0,
+            leading=11.5,
             textColor=c_dark,
             alignment=2
         ),
@@ -232,8 +232,8 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
             'FigCaption',
             parent=base_styles['Normal'],
             fontName='Helvetica-Oblique',
-            fontSize=7.5,
-            leading=10,
+            fontSize=9.0,
+            leading=12.0,
             textColor=colors.HexColor("#4A5568"),
             alignment=1,
             spaceBefore=4,
@@ -549,10 +549,84 @@ def generate_pdf_report(output_filename="Student_Performance_Report.pdf"):
     )
     story.append(Paragraph(app_text, styles['Body']))
     
+    # -------------------------------------------------------------
+    # Section 10: Complete Core Source Code Listings
+    # -------------------------------------------------------------
+    story.append(PageBreak())
+    story.append(Paragraph("10. APPENDIX: COMPLETE CORE SOURCE CODE LISTINGS", styles['H1']))
+    story.append(Paragraph(
+        "Below are the primary end-to-end production source codes powering the AcademeX analytics suite, "
+        "including data preprocessing, regularized model training, evaluation metrics, and deployment pipelines.",
+        styles['Body']
+    ))
+    
+    code_style = ParagraphStyle(
+        'CodeStyle',
+        parent=base_styles['Normal'],
+        fontName='Courier',
+        fontSize=9.0,
+        leading=12.0,
+        textColor=colors.HexColor("#1A202C")
+    )
+    
+    def add_code_block(title, filepath, max_lines=55):
+        if not os.path.exists(filepath):
+            return
+        display_path = filepath.replace('\\', '/')
+        story.append(Paragraph(f"<b>Listing {title}</b> &mdash; <code>{display_path}</code>", styles['H2']))
+        with open(filepath, 'r', encoding='utf-8') as f:
+            raw_text = f.read()
+        
+        # Strip leading module docstring so actual implementation code is shown
+        lines = raw_text.splitlines(keepends=True)
+        start_idx = 0
+        if lines and (lines[0].strip().startswith('"""') or lines[0].strip().startswith('r"""')):
+            for i in range(1, len(lines)):
+                if '"""' in lines[i]:
+                    start_idx = i + 1
+                    break
+        while start_idx < len(lines) and not lines[start_idx].strip():
+            start_idx += 1
+            
+        selected_lines = lines[start_idx:start_idx + max_lines]
+        
+        # Split into chunks of 18 lines per table row so ReportLab can flow cleanly across pages
+        chunk_size = 18
+        rows = []
+        for i in range(0, len(selected_lines), chunk_size):
+            chunk = "".join(selected_lines[i:i + chunk_size]).rstrip('\n')
+            formatted_code = chunk.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('\n', '<br/>').replace(' ', '&nbsp;')
+            rows.append([Paragraph(formatted_code, code_style)])
+        
+        if not rows:
+            return
+            
+        code_tbl = Table(rows, colWidths=[doc.width])
+        code_tbl.setStyle(TableStyle([
+            ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+            ('BOX', (0, 0), (-1, -1), 1, colors.HexColor("#CBD5E0")),
+            ('TOPPADDING', (0, 0), (-1, 0), 6),
+            ('BOTTOMPADDING', (0, -1), (-1, -1), 6),
+            ('TOPPADDING', (0, 1), (-1, -1), 0),
+            ('BOTTOMPADDING', (0, 0), (-1, -2), 0),
+            ('LEFTPADDING', (0, 0), (-1, -1), 8),
+            ('RIGHTPADDING', (0, 0), (-1, -1), 8),
+        ]))
+        story.append(code_tbl)
+        story.append(Spacer(1, 6))
+
+    # Add primary modules with clean 9pt Courier font
+    add_code_block("1: Data Preprocessing & Hygiene", os.path.join('src', 'preprocess.py'), max_lines=47)
+    add_code_block("2: Winning Lasso Regularization Model", os.path.join('src', 'model_lasso.py'), max_lines=47)
+    add_code_block("3: Passing Threshold & Confusion Matrix", os.path.join('src', 'classification_eval.py'), max_lines=47)
+    add_code_block("4: Production Predictor Engine", os.path.join('src', 'deployment.py'), max_lines=47)
+    add_code_block("5: Interactive Web Application Server", os.path.join('src', 'app_server.py'), max_lines=47)
+    add_code_block("6: Batch Roster Scoring Pipeline", os.path.join('src', 'batch_prediction.py'), max_lines=47)
+    
     # Sign-off box
     signoff_html = """
-    <b>Project Status:</b> Production Ready & Verified &nbsp;|&nbsp; <b>Deliverable:</b> Student_Performance_Report.pdf<br/>
-    <b>Verification Stamp:</b> L&T EduTech Project-1 Submission &nbsp;|&nbsp; <b>Repository Commit:</b> Academic Master Release
+    <b>Project Status:</b> Production Ready &amp; Verified &nbsp;|&nbsp; <b>Deliverable:</b> Student_Performance_Report.pdf<br/>
+    <b>Verification Stamp:</b> L&amp;T EduTech Project-1 Submission &nbsp;|&nbsp; <b>Repository Commit:</b> Academic Master Release
     """
     t_sign = Table([[Paragraph(signoff_html, styles['MetaBox'])]], colWidths=[doc.width])
     t_sign.setStyle(TableStyle([
