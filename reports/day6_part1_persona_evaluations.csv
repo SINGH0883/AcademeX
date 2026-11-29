@@ -1,0 +1,4 @@
+Persona,G1,G2,StudyTime,Absences,Failures,Predicted G3,95% CI,Status,Risk Tier,Risk Level
+High Achiever Persona,16,17,4,1,0,17.08,"[13.11, 20.0]",PASS,Distinction (Level A),Negligible Risk
+Borderline Passing Persona,10,10,2,5,0,9.57,"[5.6, 13.55]",FAIL,Marginal Failure (Level D),High Risk (At-Risk)
+Severely At-Risk Persona,6,5,1,16,2,4.03,"[0.05, 8.0]",FAIL,Critical Failure (Level F),Severe Dropout Risk

@@ -35,7 +35,11 @@ For full details, see [`plan.md`](plan.md).
   - **Part 2/4 (Completed ✅):** Passing Threshold Discretization & Confusion Matrix (`src/classification_eval.py`, `figures/day5_part2_confusion_matrix.png`, `reports/day5_part2_summary.md`).
   - **Part 3/4 (Completed ✅):** Classification Metrics, Precision-Recall & ROC/AUC (`src/classification_metrics.py`, `figures/day5_part3_roc_pr_curves.png`, `reports/day5_part3_summary.md`).
   - **Part 4/4 (Completed ✅):** Pedagogical Error Cost Analysis & Asymmetric Loss (`src/pedagogical_cost_analysis.py`, `figures/day5_part4_cost_utility_curve.png`, `reports/day5_part4_summary.md`).
-- **Day 6 (Pending ⏳):** Interactive Prediction & Academic Advisory System Deployment.
+- **Day 6 (In Progress 🔄):** Interactive Prediction & Academic Advisory System Deployment.
+  - **Part 1/4 (Completed ✅):** Prediction Engine Architecture & Pipeline Packaging (`src/deployment.py`, `reports/day6_part1_summary.md`).
+  - **Part 2/4 (Pending ⏳):** Advisory Engine & Academic Risk Tier Stratification.
+  - **Part 3/4 (Pending ⏳):** Interactive Command-Line Interface (CLI) System.
+  - **Part 4/4 (Pending ⏳):** Batch Prediction Pipeline & Deployment Verification.
 - **Day 7 (Pending ⏳):** Final Report Compilation & Submission-ready PDF Generation.
 
 ---
