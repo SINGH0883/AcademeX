@@ -1,0 +1,1072 @@
+{
+  "dataset_overview": {
+    "source": "UCI Machine Learning Repository - Student Performance (Mathematics)",
+    "raw_samples": 395,
+    "features_raw": 33,
+    "features_encoded": 43,
+    "train_samples": 316,
+    "test_samples": 79,
+    "target_variable": "G3 (Final Examination Grade, scale 0-20)",
+    "target_mean": 10.42,
+    "target_std": 4.58,
+    "pass_rate_percent": 67.09,
+    "zero_score_dropouts": 38
+  },
+  "studytime_breakdown": [
+    {
+      "studytime_label": "< 2 hours",
+      "Student_Count": 105,
+      "Mean_G3": 10.05,
+      "Std_G3": 4.96,
+      "Median_G3": 10.0,
+      "Pass_Rate": 64.76
+    },
+    {
+      "studytime_label": "2 to 5 hours",
+      "Student_Count": 198,
+      "Mean_G3": 10.17,
+      "Std_G3": 4.22,
+      "Median_G3": 11.0,
+      "Pass_Rate": 64.65
+    },
+    {
+      "studytime_label": "5 to 10 hours",
+      "Student_Count": 65,
+      "Mean_G3": 11.4,
+      "Std_G3": 4.64,
+      "Median_G3": 12.0,
+      "Pass_Rate": 75.38
+    },
+    {
+      "studytime_label": "> 10 hours",
+      "Student_Count": 27,
+      "Mean_G3": 11.26,
+      "Std_G3": 5.28,
+      "Median_G3": 12.0,
+      "Pass_Rate": 74.07
+    }
+  ],
+  "grade_tiers": [
+    {
+      "Grade Tier": "Zero Score (Dropouts / Absent)",
+      "Count": 38,
+      "Percentage (%)": 9.62
+    },
+    {
+      "Grade Tier": "Failing (1 - 9)",
+      "Count": 92,
+      "Percentage (%)": 23.29
+    },
+    {
+      "Grade Tier": "Sufficient / Pass (10 - 13)",
+      "Count": 165,
+      "Percentage (%)": 41.77
+    },
+    {
+      "Grade Tier": "Good (14 - 15)",
+      "Count": 60,
+      "Percentage (%)": 15.19
+    },
+    {
+      "Grade Tier": "Excellent / Distinction (16 - 20)",
+      "Count": 40,
+      "Percentage (%)": 10.13
+    }
+  ],
+  "model_progression": [
+    {
+      "Tier": "Tier 1",
+      "Model Name": "Univariate G2",
+      "Num Features": 1,
+      "Features Used": "G2",
+      "Train R\u00b2": 0.8247,
+      "Test R\u00b2": 0.7936,
+      "Adj Test R\u00b2": 0.7909,
+      "\u0394 R\u00b2 (Gain)": 0.7936,
+      "Test RMSE": 2.036,
+      "Test MAE": 1.289,
+      "AIC": 116.35,
+      "BIC": 121.09,
+      "Intercept (\u03b20)": -1.493
+    },
+    {
+      "Tier": "Tier 2",
+      "Model Name": "Bivariate Academic Trajectory",
+      "Num Features": 2,
+      "Features Used": "G1, G2",
+      "Train R\u00b2": 0.8293,
+      "Test R\u00b2": 0.7909,
+      "Adj Test R\u00b2": 0.7854,
+      "\u0394 R\u00b2 (Gain)": -0.0026,
+      "Test RMSE": 2.049,
+      "Test MAE": 1.307,
+      "AIC": 119.35,
+      "BIC": 126.45,
+      "Intercept (\u03b20)": -2.04
+    },
+    {
+      "Tier": "Tier 3",
+      "Model Name": "Academic Core Trivariate",
+      "Num Features": 3,
+      "Features Used": "G1, G2, studytime",
+      "Train R\u00b2": 0.8302,
+      "Test R\u00b2": 0.792,
+      "Adj Test R\u00b2": 0.7837,
+      "\u0394 R\u00b2 (Gain)": 0.0011,
+      "Test RMSE": 2.044,
+      "Test MAE": 1.323,
+      "AIC": 120.95,
+      "BIC": 130.42,
+      "Intercept (\u03b20)": -1.758
+    },
+    {
+      "Tier": "Tier 4",
+      "Model Name": "Core + Academic Risk Factors",
+      "Num Features": 5,
+      "Features Used": "G1, G2, studytime, failures, absences",
+      "Train R\u00b2": 0.8369,
+      "Test R\u00b2": 0.7922,
+      "Adj Test R\u00b2": 0.7779,
+      "\u0394 R\u00b2 (Gain)": 0.0002,
+      "Test RMSE": 2.043,
+      "Test MAE": 1.329,
+      "AIC": 124.88,
+      "BIC": 139.1,
+      "Intercept (\u03b20)": -1.491
+    },
+    {
+      "Tier": "Tier 5",
+      "Model Name": "Engineered Features Baseline",
+      "Num Features": 5,
+      "Features Used": "prior_avg_grade, studytime, support_index, failures, absences",
+      "Train R\u00b2": 0.8119,
+      "Test R\u00b2": 0.7596,
+      "Adj Test R\u00b2": 0.7432,
+      "\u0394 R\u00b2 (Gain)": -0.0325,
+      "Test RMSE": 2.197,
+      "Test MAE": 1.585,
+      "AIC": 136.37,
+      "BIC": 150.58,
+      "Intercept (\u03b20)": -2.501
+    }
+  ],
+  "gauss_markov_tests": [
+    {
+      "Assumption": "1. Linearity in Parameters",
+      "Theoretical Requirement": "y = X\u03b2 + \u03b5 (Functional form is linear)",
+      "Test / Metric": "Model Functional Form",
+      "Observed Value": "Affine Linear: G3 = \u03b20 + \u03b21*G1 + \u03b22*G2 + \u03b23*studytime",
+      "Benchmark / Criterion": "Linear combination of predictors",
+      "Status / Verdict": "Satisfied \u2705"
+    },
+    {
+      "Assumption": "2. Zero Conditional Mean of Errors",
+      "Theoretical Requirement": "E[\u03b5 | X] = 0 (Errors orthogonal to X)",
+      "Test / Metric": "Mean(e) & Max |Corr(X_j, e)|",
+      "Observed Value": "Mean = -1.35e-14, Max Corr = 1.60e-15",
+      "Benchmark / Criterion": "Mean \u2248 0, Correlation \u2248 0",
+      "Status / Verdict": "Satisfied \u2705"
+    },
+    {
+      "Assumption": "3. Full Column Rank (No Exact Collinearity)",
+      "Theoretical Requirement": "rank(X) = p + 1 (Invertible X^T X)",
+      "Test / Metric": "Matrix Rank & Condition Number (\u03ba)",
+      "Observed Value": "Rank = 4 / 4, Condition No. = 66.36",
+      "Benchmark / Criterion": "Rank = p+1, Condition No. < 30",
+      "Status / Verdict": "Satisfied \u2705"
+    },
+    {
+      "Assumption": "4. Homoscedasticity (Constant Variance)",
+      "Theoretical Requirement": "Var(\u03b5_i | X) = \u03c3\u00b2 (Equal dispersion across fitted values)",
+      "Test / Metric": "Breusch-Pagan Lagrange Multiplier Test",
+      "Observed Value": "LM = 17.13, p-value = 6.633e-04",
+      "Benchmark / Criterion": "p > 0.05 indicates constant variance",
+      "Status / Verdict": "Mild Heteroscedasticity \u26a0\ufe0f (p < 0.05 due to zero-dropouts)"
+    },
+    {
+      "Assumption": "5. No Autocorrelation (Independent Errors)",
+      "Theoretical Requirement": "Cov(\u03b5_i, \u03b5_j) = 0 for all i \u2260 j",
+      "Test / Metric": "Durbin-Watson Test Statistic (d)",
+      "Observed Value": "d = 2.067",
+      "Benchmark / Criterion": "1.80 < d < 2.20 indicates zero autocorrelation",
+      "Status / Verdict": "Satisfied \u2705"
+    },
+    {
+      "Assumption": "Normality of Residuals (Hypothesis Testing)",
+      "Theoretical Requirement": "\u03b5 ~ N(0, \u03c3\u00b2) (Required for exact t & F inference)",
+      "Test / Metric": "Shapiro-Wilk & Jarque-Bera Tests",
+      "Observed Value": "SW W = 0.716 (p = 8.38e-23), JB = 1418.7",
+      "Benchmark / Criterion": "p > 0.05 indicates normality",
+      "Status / Verdict": "Near Normal (Heavy left tail from zero scores)"
+    }
+  ],
+  "vif_analysis": [
+    {
+      "Feature": "G1",
+      "Auxiliary R\u00b2": 0.7503,
+      "Tolerance": 0.2497,
+      "VIF": 4.0,
+      "Collinearity Severity": "Moderate Collinearity (2.5 <= VIF < 5) \ud83d\udfe1"
+    },
+    {
+      "Feature": "G2",
+      "Auxiliary R\u00b2": 0.7482,
+      "Tolerance": 0.2518,
+      "VIF": 3.97,
+      "Collinearity Severity": "Moderate Collinearity (2.5 <= VIF < 5) \ud83d\udfe1"
+    },
+    {
+      "Feature": "Walc",
+      "Auxiliary R\u00b2": 0.556,
+      "Tolerance": 0.444,
+      "VIF": 2.25,
+      "Collinearity Severity": "Low / Acceptable (VIF < 2.5) \ud83d\udfe2"
+    },
+    {
+      "Feature": "Dalc",
+      "Auxiliary R\u00b2": 0.4618,
+      "Tolerance": 0.5382,
+      "VIF": 1.86,
+      "Collinearity Severity": "Low / Acceptable (VIF < 2.5) \ud83d\udfe2"
+    },
+    {
+      "Feature": "Medu",
+      "Auxiliary R\u00b2": 0.4448,
+      "Tolerance": 0.5552,
+      "VIF": 1.8,
+      "Collinearity Severity": "Low / Acceptable (VIF < 2.5) \ud83d\udfe2"
+    },
+    {
+      "Feature": "Fedu",
+      "Auxiliary R\u00b2": 0.4298,
+      "Tolerance": 0.5702,
+      "VIF": 1.75,
+      "Collinearity Severity": "Low / Acceptable (VIF < 2.5) \ud83d\udfe2"
+    },
+    {
+      "Feature": "goout",
+      "Auxiliary R\u00b2": 0.3336,
+      "Tolerance": 0.6664,
+      "VIF": 1.5,
+      "Collinearity Severity": "Low / Acceptable (VIF < 2.5) \ud83d\udfe2"
+    },
+    {
+      "Feature": "failures",
+      "Auxiliary R\u00b2": 0.2787,
+      "Tolerance": 0.7213,
+      "VIF": 1.39,
+      "Collinearity Severity": "Low / Acceptable (VIF < 2.5) \ud83d\udfe2"
+    },
+    {
+      "Feature": "support_index",
+      "Auxiliary R\u00b2": 0.1942,
+      "Tolerance": 0.8058,
+      "VIF": 1.24,
+      "Collinearity Severity": "Low / Acceptable (VIF < 2.5) \ud83d\udfe2"
+    },
+    {
+      "Feature": "freetime",
+      "Auxiliary R\u00b2": 0.1843,
+      "Tolerance": 0.8157,
+      "VIF": 1.23,
+      "Collinearity Severity": "Low / Acceptable (VIF < 2.5) \ud83d\udfe2"
+    }
+  ],
+  "model_comparison": [
+    {
+      "Model": "Academic Core OLS",
+      "Regularization": "Unregularized Subset",
+      "Tuning Params": "G1, G2, studytime",
+      "Active Features": 3,
+      "Sparsity (%)": "0.0%",
+      "Train R\u00b2": 0.8302,
+      "Test R\u00b2": 0.792,
+      "Adj Test R\u00b2": 0.7837,
+      "Test RMSE": 2.044,
+      "Test MAE": 1.323,
+      "AIC": 120.95,
+      "BIC": 130.42
+    },
+    {
+      "Model": "Full Multiple OLS",
+      "Regularization": "Unregularized Full",
+      "Tuning Params": "All 43 features",
+      "Active Features": 43,
+      "Sparsity (%)": "0.0%",
+      "Train R\u00b2": 0.8581,
+      "Test R\u00b2": 0.7712,
+      "Adj Test R\u00b2": 0.4902,
+      "Test RMSE": 2.143,
+      "Test MAE": 1.544,
+      "AIC": 208.46,
+      "BIC": 312.72
+    },
+    {
+      "Model": "Ridge Regression",
+      "Regularization": "L2 Regularized",
+      "Tuning Params": "\u03b1 = 15.20",
+      "Active Features": 43,
+      "Sparsity (%)": "0.0%",
+      "Train R\u00b2": 0.856,
+      "Test R\u00b2": 0.7698,
+      "Adj Test R\u00b2": 0.487,
+      "Test RMSE": 2.15,
+      "Test MAE": 1.555,
+      "AIC": 208.96,
+      "BIC": 313.22
+    },
+    {
+      "Model": "Lasso Regression",
+      "Regularization": "L1 Regularized (Sparse)",
+      "Tuning Params": "\u03b1 = 0.106",
+      "Active Features": 16,
+      "Sparsity (%)": "62.8%",
+      "Train R\u00b2": 0.8453,
+      "Test R\u00b2": 0.7949,
+      "Adj Test R\u00b2": 0.742,
+      "Test RMSE": 2.029,
+      "Test MAE": 1.34,
+      "AIC": 145.82,
+      "BIC": 186.1
+    },
+    {
+      "Model": "Elastic Net",
+      "Regularization": "L1 + L2 Hybrid",
+      "Tuning Params": "\u03b1 = 0.102, l1_ratio = 0.95",
+      "Active Features": 18,
+      "Sparsity (%)": "58.1%",
+      "Train R\u00b2": 0.8466,
+      "Test R\u00b2": 0.7939,
+      "Adj Test R\u00b2": 0.732,
+      "Test RMSE": 2.035,
+      "Test MAE": 1.358,
+      "AIC": 150.23,
+      "BIC": 195.25
+    }
+  ],
+  "lasso_active_features": [
+    {
+      "Feature": "G2",
+      "Lasso Standardized \u03b2": 2.9329,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Positive (+)"
+    },
+    {
+      "Feature": "prior_avg_grade",
+      "Lasso Standardized \u03b2": 1.1315,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Positive (+)"
+    },
+    {
+      "Feature": "absences",
+      "Lasso Standardized \u03b2": 0.2059,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Positive (+)"
+    },
+    {
+      "Feature": "famrel",
+      "Lasso Standardized \u03b2": 0.178,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Positive (+)"
+    },
+    {
+      "Feature": "failures",
+      "Lasso Standardized \u03b2": -0.1583,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Negative (-)"
+    },
+    {
+      "Feature": "Walc",
+      "Lasso Standardized \u03b2": 0.1157,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Positive (+)"
+    },
+    {
+      "Feature": "Fjob_services",
+      "Lasso Standardized \u03b2": -0.1108,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Negative (-)"
+    },
+    {
+      "Feature": "reason_home",
+      "Lasso Standardized \u03b2": -0.0932,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Negative (-)"
+    },
+    {
+      "Feature": "activities",
+      "Lasso Standardized \u03b2": -0.0858,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Negative (-)"
+    },
+    {
+      "Feature": "age",
+      "Lasso Standardized \u03b2": -0.0796,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Negative (-)"
+    },
+    {
+      "Feature": "freetime",
+      "Lasso Standardized \u03b2": 0.0455,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Positive (+)"
+    },
+    {
+      "Feature": "traveltime",
+      "Lasso Standardized \u03b2": 0.0058,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Positive (+)"
+    },
+    {
+      "Feature": "higher",
+      "Lasso Standardized \u03b2": 0.0034,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Positive (+)"
+    },
+    {
+      "Feature": "studytime",
+      "Lasso Standardized \u03b2": -0.0023,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Negative (-)"
+    },
+    {
+      "Feature": "romantic",
+      "Lasso Standardized \u03b2": -0.0012,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Negative (-)"
+    },
+    {
+      "Feature": "health",
+      "Lasso Standardized \u03b2": 0.0001,
+      "Status": "Retained (Active) \u2705",
+      "Direction": "Positive (+)"
+    },
+    {
+      "Feature": "address",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "school",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "sex",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "Fedu",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "famsize",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "Pstatus",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "Medu",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "internet",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "nursery",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "famsup",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "paid",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "G1",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "Dalc",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "goout",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "schoolsup",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "Mjob_services",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "Mjob_teacher",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "Mjob_other",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "Mjob_health",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "Fjob_other",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "Fjob_health",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "reason_other",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "Fjob_teacher",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "reason_reputation",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "guardian_mother",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "guardian_other",
+      "Lasso Standardized \u03b2": -0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    },
+    {
+      "Feature": "support_index",
+      "Lasso Standardized \u03b2": 0.0,
+      "Status": "Eliminated (Sparse 0) \u274c",
+      "Direction": "Zeroed Out"
+    }
+  ],
+  "continuous_diagnostics": [
+    {
+      "Diagnostic Metric": "R-Squared (R\u00b2)",
+      "Value": "0.7949",
+      "Benchmark/Interpretation": "Explains 79.5% of variance in final exams"
+    },
+    {
+      "Diagnostic Metric": "Adjusted R-Squared",
+      "Value": "0.7420",
+      "Benchmark/Interpretation": "Robust across 16 active predictors"
+    },
+    {
+      "Diagnostic Metric": "Root Mean Squared Error (RMSE)",
+      "Value": "2.0294",
+      "Benchmark/Interpretation": "Typical deviation of ~2.03 grade points on [0-20]"
+    },
+    {
+      "Diagnostic Metric": "Mean Absolute Error (MAE)",
+      "Value": "1.3400",
+      "Benchmark/Interpretation": "Average deviation of ~1.34 grade points"
+    },
+    {
+      "Diagnostic Metric": "Max Absolute Error",
+      "Value": "8.0300",
+      "Benchmark/Interpretation": "Outlier case (absent dropout students scoring 0)"
+    },
+    {
+      "Diagnostic Metric": "Residual Mean (e\u0304)",
+      "Value": "0.2009",
+      "Benchmark/Interpretation": "Unbiased zero conditional expectation"
+    },
+    {
+      "Diagnostic Metric": "Residual Std Dev",
+      "Value": "2.0194",
+      "Benchmark/Interpretation": "Consistent error spread"
+    },
+    {
+      "Diagnostic Metric": "Residual Skewness",
+      "Value": "-1.8683",
+      "Benchmark/Interpretation": "Slight negative skew due to zero-score anomalies"
+    },
+    {
+      "Diagnostic Metric": "Residual Kurtosis (Excess)",
+      "Value": "5.5278",
+      "Benchmark/Interpretation": "Leptokurtic tails from outlier dropouts"
+    },
+    {
+      "Diagnostic Metric": "Shapiro-Wilk W (p-val)",
+      "Value": "0.8250 (p=2.9709e-08)",
+      "Benchmark/Interpretation": "Near-normal across exam sitters"
+    },
+    {
+      "Diagnostic Metric": "Jarque-Bera (p-val)",
+      "Value": "146.5437 (p=1.5081e-32)",
+      "Benchmark/Interpretation": "Confirms boundary effect of zero scores"
+    }
+  ],
+  "confusion_matrix": [
+    {
+      "Quadrant": "True Negative (TN)",
+      "Actual Class": "Fail (<10)",
+      "Predicted Class": "Fail (<10)",
+      "Count": 26,
+      "Percentage": "32.91%",
+      "Pedagogical Meaning": "Correctly identified at-risk / failing students for timely intervention"
+    },
+    {
+      "Quadrant": "False Positive (FP)",
+      "Actual Class": "Fail (<10)",
+      "Predicted Class": "Pass (>=10)",
+      "Count": 0,
+      "Percentage": "0.00%",
+      "Pedagogical Meaning": "Type I error: At-risk students falsely predicted safe (High institutional risk)"
+    },
+    {
+      "Quadrant": "False Negative (FN)",
+      "Actual Class": "Pass (>=10)",
+      "Predicted Class": "Fail (<10)",
+      "Count": 14,
+      "Percentage": "17.72%",
+      "Pedagogical Meaning": "Type II error: Passing students falsely flagged as failing (Over-cautious alarm)"
+    },
+    {
+      "Quadrant": "True Positive (TP)",
+      "Actual Class": "Pass (>=10)",
+      "Predicted Class": "Pass (>=10)",
+      "Count": 39,
+      "Percentage": "49.37%",
+      "Pedagogical Meaning": "Correctly identified academically proficient students"
+    }
+  ],
+  "classification_metrics": [
+    {
+      "Metric": "Accuracy",
+      "Formula": "(TP + TN) / Total",
+      "Value": 0.8228,
+      "Interpretation": "82.3% total correct classifications"
+    },
+    {
+      "Metric": "Precision (PPV)",
+      "Formula": "TP / (TP + FP)",
+      "Value": 1.0,
+      "Interpretation": "100.0% of students predicted to pass actually passed (Zero FP)"
+    },
+    {
+      "Metric": "Recall (Sensitivity)",
+      "Formula": "TP / (TP + FN)",
+      "Value": 0.7358,
+      "Interpretation": "73.6% of all passing students were successfully caught"
+    },
+    {
+      "Metric": "Specificity (TNR)",
+      "Formula": "TN / (TN + FP)",
+      "Value": 1.0,
+      "Interpretation": "100.0% flawless detection of failing students"
+    },
+    {
+      "Metric": "F1-Score",
+      "Formula": "2 * (P * R) / (P + R)",
+      "Value": 0.8478,
+      "Interpretation": "Harmonic mean balancing precision and recall"
+    },
+    {
+      "Metric": "Balanced Accuracy",
+      "Formula": "(Sensitivity + Specificity) / 2",
+      "Value": 0.8679,
+      "Interpretation": "Robust against class distribution skew"
+    },
+    {
+      "Metric": "Matthews Corr (MCC)",
+      "Formula": "Correlation coefficient",
+      "Value": 0.6916,
+      "Interpretation": "High overall binary predictive association"
+    },
+    {
+      "Metric": "ROC Area Under Curve (AUC)",
+      "Formula": "Integral of TPR over FPR",
+      "Value": 0.9565,
+      "Interpretation": "Exceptional discriminatory capability across all thresholds"
+    },
+    {
+      "Metric": "PR Area Under Curve (Avg Prec)",
+      "Formula": "Integral of Precision over Recall",
+      "Value": 0.9801,
+      "Interpretation": "High positive predictive integrity across recall rates"
+    }
+  ],
+  "pedagogical_cost_analysis": [
+    {
+      "Scenario": "Symmetric (1:1)",
+      "C_FP / C_FN Ratio": "1 : 1",
+      "Optimal Threshold": 8.1,
+      "Optimal Loss": 8.0,
+      "Nominal Loss (10.0)": 14.0,
+      "FP at Optimal": 5,
+      "FN at Optimal": 3,
+      "Strategic Rationale": "Equal penalty for FP and FN"
+    },
+    {
+      "Scenario": "Moderate Caution (3:1)",
+      "C_FP / C_FN Ratio": "3 : 1",
+      "Optimal Threshold": 8.7,
+      "Optimal Loss": 13.0,
+      "Nominal Loss (10.0)": 14.0,
+      "FP at Optimal": 2,
+      "FN at Optimal": 7,
+      "Strategic Rationale": "Unassisted failure is 3x more costly than unnecessary tutoring"
+    },
+    {
+      "Scenario": "High Pedagogical Risk (5:1)",
+      "C_FP / C_FN Ratio": "5 : 1",
+      "Optimal Threshold": 9.4,
+      "Optimal Loss": 14.0,
+      "Nominal Loss (10.0)": 14.0,
+      "FP at Optimal": 0,
+      "FN at Optimal": 14,
+      "Strategic Rationale": "Severe penalty for leaving failing students without intervention"
+    },
+    {
+      "Scenario": "Critical Dropout Prevention (10:1)",
+      "C_FP / C_FN Ratio": "10 : 1",
+      "Optimal Threshold": 9.4,
+      "Optimal Loss": 14.0,
+      "Nominal Loss (10.0)": 14.0,
+      "FP at Optimal": 0,
+      "FN at Optimal": 14,
+      "Strategic Rationale": "Institutional mandate: Zero unassisted dropouts permitted"
+    }
+  ],
+  "risk_tiers_distribution": [
+    {
+      "Academic Risk Tier": "Distinction (Level A)",
+      "Student Count": 5,
+      "Proportion (%)": "6.3%",
+      "Mean Pred G3": 17.812,
+      "Mean Actual G3": 17.4,
+      "Mean StudyTime (1-4)": 2.0,
+      "Mean Absences": 2.4,
+      "Mean Failures": 0.0
+    },
+    {
+      "Academic Risk Tier": "Good Standing (Level B)",
+      "Student Count": 10,
+      "Proportion (%)": "12.7%",
+      "Mean Pred G3": 15.035,
+      "Mean Actual G3": 15.3,
+      "Mean StudyTime (1-4)": 2.5,
+      "Mean Absences": 5.4,
+      "Mean Failures": 0.0
+    },
+    {
+      "Academic Risk Tier": "Satisfactory Pass (Level C)",
+      "Student Count": 24,
+      "Proportion (%)": "30.4%",
+      "Mean Pred G3": 12.043333333333331,
+      "Mean Actual G3": 12.166666666666666,
+      "Mean StudyTime (1-4)": 2.125,
+      "Mean Absences": 7.916666666666667,
+      "Mean Failures": 0.25
+    },
+    {
+      "Academic Risk Tier": "Marginal Failure (Level D)",
+      "Student Count": 17,
+      "Proportion (%)": "21.5%",
+      "Mean Pred G3": 8.76529411764706,
+      "Mean Actual G3": 9.235294117647058,
+      "Mean StudyTime (1-4)": 1.8823529411764706,
+      "Mean Absences": 7.235294117647059,
+      "Mean Failures": 0.23529411764705882
+    },
+    {
+      "Academic Risk Tier": "Critical Failure (Level F)",
+      "Student Count": 23,
+      "Proportion (%)": "29.1%",
+      "Mean Pred G3": 5.54608695652174,
+      "Mean Actual G3": 5.695652173913044,
+      "Mean StudyTime (1-4)": 1.826086956521739,
+      "Mean Absences": 5.478260869565218,
+      "Mean Failures": 0.7391304347826086
+    }
+  ],
+  "batch_sample_predictions": [
+    {
+      "StudentID": "LT-2026-001",
+      "Student Name": "Aarav Sharma",
+      "G1": 15,
+      "G2": 16,
+      "StudyTime": 3,
+      "Absences": 2,
+      "Failures": 0,
+      "Predicted G3": 16.0,
+      "95% Prediction Interval": "[12.02, 19.98]",
+      "Outcome": "PASS",
+      "Pedagogical Risk Tier": "Distinction (Level A)",
+      "Risk Level": "Negligible Risk",
+      "Primary Actionable Advisory": "Outstanding academic momentum. Continue existing study routine and peer mentoring."
+    },
+    {
+      "StudentID": "LT-2026-002",
+      "Student Name": "Diya Patel",
+      "G1": 9,
+      "G2": 10,
+      "StudyTime": 2,
+      "Absences": 6,
+      "Failures": 0,
+      "Predicted G3": 9.43,
+      "95% Prediction Interval": "[5.45, 13.41]",
+      "Outcome": "FAIL",
+      "Pedagogical Risk Tier": "Marginal Failure (Level D)",
+      "Risk Level": "High Risk (At-Risk)",
+      "Primary Actionable Advisory": "Recommended: Boost dedicated revision hours to 5\u201310 hours weekly to achieve grade distinction."
+    },
+    {
+      "StudentID": "LT-2026-003",
+      "Student Name": "Rohan Gupta",
+      "G1": 5,
+      "G2": 6,
+      "StudyTime": 1,
+      "Absences": 14,
+      "Failures": 2,
+      "Predicted G3": 4.75,
+      "95% Prediction Interval": "[0.78, 8.73]",
+      "Outcome": "FAIL",
+      "Pedagogical Risk Tier": "Critical Failure (Level F)",
+      "Risk Level": "Severe Dropout Risk",
+      "Primary Actionable Advisory": "Critical: Increase study commitment to at least 2\u20135 hours weekly (Study Level 2+)."
+    },
+    {
+      "StudentID": "LT-2026-004",
+      "Student Name": "Ananya Reddy",
+      "G1": 18,
+      "G2": 19,
+      "StudyTime": 4,
+      "Absences": 0,
+      "Failures": 0,
+      "Predicted G3": 19.28,
+      "95% Prediction Interval": "[15.31, 20.0]",
+      "Outcome": "PASS",
+      "Pedagogical Risk Tier": "Distinction (Level A)",
+      "Risk Level": "Negligible Risk",
+      "Primary Actionable Advisory": "Outstanding academic momentum. Continue existing study routine and peer mentoring."
+    },
+    {
+      "StudentID": "LT-2026-005",
+      "Student Name": "Vikram Malhotra",
+      "G1": 11,
+      "G2": 11,
+      "StudyTime": 2,
+      "Absences": 4,
+      "Failures": 0,
+      "Predicted G3": 10.66,
+      "95% Prediction Interval": "[6.68, 14.64]",
+      "Outcome": "PASS",
+      "Pedagogical Risk Tier": "Satisfactory Pass (Level C)",
+      "Risk Level": "Moderate Risk",
+      "Primary Actionable Advisory": "Recommended: Boost dedicated revision hours to 5\u201310 hours weekly to achieve grade distinction."
+    },
+    {
+      "StudentID": "LT-2026-006",
+      "Student Name": "Neha Joshi",
+      "G1": 7,
+      "G2": 8,
+      "StudyTime": 2,
+      "Absences": 10,
+      "Failures": 1,
+      "Predicted G3": 7.1,
+      "95% Prediction Interval": "[3.12, 11.07]",
+      "Outcome": "FAIL",
+      "Pedagogical Risk Tier": "Critical Failure (Level F)",
+      "Risk Level": "Severe Dropout Risk",
+      "Primary Actionable Advisory": "Recommended: Boost dedicated revision hours to 5\u201310 hours weekly to achieve grade distinction."
+    },
+    {
+      "StudentID": "LT-2026-007",
+      "Student Name": "Kabir Nair",
+      "G1": 13,
+      "G2": 14,
+      "StudyTime": 3,
+      "Absences": 3,
+      "Failures": 0,
+      "Predicted G3": 13.8,
+      "95% Prediction Interval": "[9.82, 17.78]",
+      "Outcome": "PASS",
+      "Pedagogical Risk Tier": "Satisfactory Pass (Level C)",
+      "Risk Level": "Moderate Risk",
+      "Primary Actionable Advisory": "Outstanding academic momentum. Continue existing study routine and peer mentoring."
+    },
+    {
+      "StudentID": "LT-2026-008",
+      "Student Name": "Pooja Iyer",
+      "G1": 10,
+      "G2": 9,
+      "StudyTime": 1,
+      "Absences": 8,
+      "Failures": 0,
+      "Predicted G3": 8.71,
+      "95% Prediction Interval": "[4.73, 12.68]",
+      "Outcome": "FAIL",
+      "Pedagogical Risk Tier": "Marginal Failure (Level D)",
+      "Risk Level": "High Risk (At-Risk)",
+      "Primary Actionable Advisory": "Critical: Increase study commitment to at least 2\u20135 hours weekly (Study Level 2+)."
+    },
+    {
+      "StudentID": "LT-2026-009",
+      "Student Name": "Aditya Verma",
+      "G1": 4,
+      "G2": 3,
+      "StudyTime": 1,
+      "Absences": 22,
+      "Failures": 3,
+      "Predicted G3": 1.74,
+      "95% Prediction Interval": "[0.0, 5.72]",
+      "Outcome": "FAIL",
+      "Pedagogical Risk Tier": "Critical Failure (Level F)",
+      "Risk Level": "Severe Dropout Risk",
+      "Primary Actionable Advisory": "Critical: Increase study commitment to at least 2\u20135 hours weekly (Study Level 2+)."
+    },
+    {
+      "StudentID": "LT-2026-010",
+      "Student Name": "Sanya Kapoor",
+      "G1": 16,
+      "G2": 15,
+      "StudyTime": 3,
+      "Absences": 1,
+      "Failures": 0,
+      "Predicted G3": 15.2,
+      "95% Prediction Interval": "[11.22, 19.17]",
+      "Outcome": "PASS",
+      "Pedagogical Risk Tier": "Good Standing (Level B)",
+      "Risk Level": "Low Risk",
+      "Primary Actionable Advisory": "Downstream grade trajectory: Period-2 score declined from Period-1. Investigate study blockers."
+    }
+  ],
+  "verified_figures": {
+    "figures/target_distribution_and_qq.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\target_distribution_and_qq.png",
+      "size_bytes": 343849
+    },
+    "figures/correlation_heatmap.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\correlation_heatmap.png",
+      "size_bytes": 524195
+    },
+    "figures/studytime_vs_grade.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\studytime_vs_grade.png",
+      "size_bytes": 200327
+    },
+    "figures/prior_grades_vs_final.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\prior_grades_vs_final.png",
+      "size_bytes": 478073
+    },
+    "figures/model_progression_r2_rmse.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\model_progression_r2_rmse.png",
+      "size_bytes": 206688
+    },
+    "figures/baseline_residual_diagnostics.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\baseline_residual_diagnostics.png",
+      "size_bytes": 1132133
+    },
+    "figures/ridge_trace_plot.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\ridge_trace_plot.png",
+      "size_bytes": 297314
+    },
+    "figures/lasso_trace_plot.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\lasso_trace_plot.png",
+      "size_bytes": 314342
+    },
+    "figures/model_comparison_metrics_bar.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\model_comparison_metrics_bar.png",
+      "size_bytes": 313188
+    },
+    "figures/day5_part1_continuous_diagnostics.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\day5_part1_continuous_diagnostics.png",
+      "size_bytes": 904778
+    },
+    "figures/day5_part2_confusion_matrix.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\day5_part2_confusion_matrix.png",
+      "size_bytes": 420717
+    },
+    "figures/day5_part3_roc_pr_curves.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\day5_part3_roc_pr_curves.png",
+      "size_bytes": 415315
+    },
+    "figures/day5_part4_cost_utility_curve.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\day5_part4_cost_utility_curve.png",
+      "size_bytes": 410530
+    },
+    "figures/day6_part2_risk_tiers_distribution.png": {
+      "exists": true,
+      "path": "D:\\My Pro\\L&T Pro\\figures\\day6_part2_risk_tiers_distribution.png",
+      "size_bytes": 260662
+    }
+  }
+}

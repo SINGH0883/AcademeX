@@ -42,7 +42,7 @@ For full details, see [`plan.md`](plan.md).
   - **Part 4/4 (Completed ✅):** Batch Prediction Pipeline & Deployment Verification (`src/batch_prediction.py`, `reports/day6_part4_batch_predictions.csv`, `reports/day6_part4_summary.md`).
 - **Day 7 (In Progress 🔄):** Final Project Report & Submission-ready PDF Generation.
   - **Part 1/4 (Completed ✅):** Report Architecture & Synthesis of Methodologies (`reports/day7_part1_report_structure.md`).
-  - **Part 2/4 (Pending ⏳):** Master Table & Metric Compilation.
+  - **Part 2/4 (Completed ✅):** Master Table & Metric Compilation (`src/compile_report_data.py`, `reports/day7_part2_master_tables.json`, `reports/day7_part2_summary.md`).
   - **Part 3/4 (Pending ⏳):** Automated PDF Generation via ReportLab (`Student_Performance_Report.pdf`).
   - **Part 4/4 (Pending ⏳):** Quality Audit & Portal Deliverable Verification.
 
