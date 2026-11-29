@@ -1,0 +1,11 @@
+StudentID,Student Name,G1,G2,StudyTime,Absences,Failures,Predicted G3,95% Prediction Interval,Outcome,Pedagogical Risk Tier,Risk Level,Primary Actionable Advisory
+LT-2026-001,Aarav Sharma,15,16,3,2,0,16.0,"[12.02, 19.98]",PASS,Distinction (Level A),Negligible Risk,Outstanding academic momentum. Continue existing study routine and peer mentoring.
+LT-2026-002,Diya Patel,9,10,2,6,0,9.43,"[5.45, 13.41]",FAIL,Marginal Failure (Level D),High Risk (At-Risk),Recommended: Boost dedicated revision hours to 5–10 hours weekly to achieve grade distinction.
+LT-2026-003,Rohan Gupta,5,6,1,14,2,4.75,"[0.78, 8.73]",FAIL,Critical Failure (Level F),Severe Dropout Risk,Critical: Increase study commitment to at least 2–5 hours weekly (Study Level 2+).
+LT-2026-004,Ananya Reddy,18,19,4,0,0,19.28,"[15.31, 20.0]",PASS,Distinction (Level A),Negligible Risk,Outstanding academic momentum. Continue existing study routine and peer mentoring.
+LT-2026-005,Vikram Malhotra,11,11,2,4,0,10.66,"[6.68, 14.64]",PASS,Satisfactory Pass (Level C),Moderate Risk,Recommended: Boost dedicated revision hours to 5–10 hours weekly to achieve grade distinction.
+LT-2026-006,Neha Joshi,7,8,2,10,1,7.1,"[3.12, 11.07]",FAIL,Critical Failure (Level F),Severe Dropout Risk,Recommended: Boost dedicated revision hours to 5–10 hours weekly to achieve grade distinction.
+LT-2026-007,Kabir Nair,13,14,3,3,0,13.8,"[9.82, 17.78]",PASS,Satisfactory Pass (Level C),Moderate Risk,Outstanding academic momentum. Continue existing study routine and peer mentoring.
+LT-2026-008,Pooja Iyer,10,9,1,8,0,8.71,"[4.73, 12.68]",FAIL,Marginal Failure (Level D),High Risk (At-Risk),Critical: Increase study commitment to at least 2–5 hours weekly (Study Level 2+).
+LT-2026-009,Aditya Verma,4,3,1,22,3,1.74,"[0.0, 5.72]",FAIL,Critical Failure (Level F),Severe Dropout Risk,Critical: Increase study commitment to at least 2–5 hours weekly (Study Level 2+).
+LT-2026-010,Sanya Kapoor,16,15,3,1,0,15.2,"[11.22, 19.17]",PASS,Good Standing (Level B),Low Risk,Downstream grade trajectory: Period-2 score declined from Period-1. Investigate study blockers.
