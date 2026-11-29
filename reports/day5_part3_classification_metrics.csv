@@ -1,0 +1,10 @@
+Metric,Formula,Value,Interpretation
+Accuracy,(TP + TN) / Total,0.8228,82.3% total correct classifications
+Precision (PPV),TP / (TP + FP),1.0000,100.0% of students predicted to pass actually passed (Zero FP)
+Recall (Sensitivity),TP / (TP + FN),0.7358,73.6% of all passing students were successfully caught
+Specificity (TNR),TN / (TN + FP),1.0000,100.0% flawless detection of failing students
+F1-Score,2 * (P * R) / (P + R),0.8478,Harmonic mean balancing precision and recall
+Balanced Accuracy,(Sensitivity + Specificity) / 2,0.8679,Robust against class distribution skew
+Matthews Corr (MCC),Correlation coefficient,0.6916,High overall binary predictive association
+ROC Area Under Curve (AUC),Integral of TPR over FPR,0.9565,Exceptional discriminatory capability across all thresholds
+PR Area Under Curve (Avg Prec),Integral of Precision over Recall,0.9801,High positive predictive integrity across recall rates
