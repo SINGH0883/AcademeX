@@ -38,7 +38,7 @@ For full details, see [`plan.md`](plan.md).
 - **Day 6 (In Progress 🔄):** Interactive Prediction & Academic Advisory System Deployment.
   - **Part 1/4 (Completed ✅):** Prediction Engine Architecture & Pipeline Packaging (`src/deployment.py`, `reports/day6_part1_summary.md`).
   - **Part 2/4 (Completed ✅):** Advisory Engine & Academic Risk Tier Stratification (`src/advisory_engine.py`, `figures/day6_part2_risk_tiers_distribution.png`, `reports/day6_part2_summary.md`).
-  - **Part 3/4 (Pending ⏳):** Interactive Command-Line Interface (CLI) System.
+  - **Part 3/4 (Completed ✅):** Interactive Command-Line Interface (CLI) System (`src/cli_app.py`, `reports/day6_part3_summary.md`).
   - **Part 4/4 (Pending ⏳):** Batch Prediction Pipeline & Deployment Verification.
 - **Day 7 (Pending ⏳):** Final Report Compilation & Submission-ready PDF Generation.
 
