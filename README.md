@@ -30,11 +30,11 @@ For full details, see [`plan.md`](plan.md).
   - **Part 2/4 (Completed ✅):** Ridge Regression ($L_2$ Regularization) & Alpha CV (`src/model_ridge.py`, `figures/`).
   - **Part 3/4 (Completed ✅):** Lasso Regression ($L_1$ Regularization) & Sparse Feature Selection (`src/model_lasso.py`, `figures/`).
   - **Part 4/4 (Completed ✅):** Tri-Model Comparative Synthesis & Model Serialization (`src/model_comparison.py`, `models/linear_regression_model.joblib`).
-- **Day 5 (In Progress 🔄):** Model Evaluation, Diagnostics & Classification (Confusion Matrix).
+- **Day 5 (Completed ✅):** Model Evaluation, Diagnostics & Classification (Confusion Matrix).
   - **Part 1/4 (Completed ✅):** Continuous Regression Diagnostics & Error Analysis (`src/model_diagnostics.py`, `figures/day5_part1_continuous_diagnostics.png`, `reports/day5_part1_summary.md`).
   - **Part 2/4 (Completed ✅):** Passing Threshold Discretization & Confusion Matrix (`src/classification_eval.py`, `figures/day5_part2_confusion_matrix.png`, `reports/day5_part2_summary.md`).
   - **Part 3/4 (Completed ✅):** Classification Metrics, Precision-Recall & ROC/AUC (`src/classification_metrics.py`, `figures/day5_part3_roc_pr_curves.png`, `reports/day5_part3_summary.md`).
-  - **Part 4/4 (Pending ⏳):** Pedagogical Error Cost Analysis (FP vs FN).
+  - **Part 4/4 (Completed ✅):** Pedagogical Error Cost Analysis & Asymmetric Loss (`src/pedagogical_cost_analysis.py`, `figures/day5_part4_cost_utility_curve.png`, `reports/day5_part4_summary.md`).
 - **Day 6 (Pending ⏳):** Interactive Prediction & Academic Advisory System Deployment.
 - **Day 7 (Pending ⏳):** Final Report Compilation & Submission-ready PDF Generation.
 
