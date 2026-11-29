@@ -32,7 +32,7 @@ For full details, see [`plan.md`](plan.md).
   - **Part 4/4 (Completed ✅):** Tri-Model Comparative Synthesis & Model Serialization (`src/model_comparison.py`, `models/linear_regression_model.joblib`).
 - **Day 5 (In Progress 🔄):** Model Evaluation, Diagnostics & Classification (Confusion Matrix).
   - **Part 1/4 (Completed ✅):** Continuous Regression Diagnostics & Error Analysis (`src/model_diagnostics.py`, `figures/day5_part1_continuous_diagnostics.png`, `reports/day5_part1_summary.md`).
-  - **Part 2/4 (Pending ⏳):** Passing Threshold Discretization & Confusion Matrix.
+  - **Part 2/4 (Completed ✅):** Passing Threshold Discretization & Confusion Matrix (`src/classification_eval.py`, `figures/day5_part2_confusion_matrix.png`, `reports/day5_part2_summary.md`).
   - **Part 3/4 (Pending ⏳):** Classification Metrics, Precision-Recall & ROC/AUC.
   - **Part 4/4 (Pending ⏳):** Pedagogical Error Cost Analysis (FP vs FN).
 - **Day 6 (Pending ⏳):** Interactive Prediction & Academic Advisory System Deployment.

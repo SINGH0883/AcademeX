@@ -1,0 +1,5 @@
+Quadrant,Actual Class,Predicted Class,Count,Percentage,Pedagogical Meaning
+True Negative (TN),Fail (<10),Fail (<10),26,32.91%,Correctly identified at-risk / failing students for timely intervention
+False Positive (FP),Fail (<10),Pass (>=10),0,0.00%,Type I error: At-risk students falsely predicted safe (High institutional risk)
+False Negative (FN),Pass (>=10),Fail (<10),14,17.72%,Type II error: Passing students falsely flagged as failing (Over-cautious alarm)
+True Positive (TP),Pass (>=10),Pass (>=10),39,49.37%,Correctly identified academically proficient students
